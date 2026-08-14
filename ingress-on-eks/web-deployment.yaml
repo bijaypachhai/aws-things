@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-deployment
+  labels:
+    app: web
+    env: dev
+spec:
+  selector:
+    matchLabels:
+      app: web
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web-container
+          image: web:v6
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+      # imagePullSecrets:
+      #   - name: ecrkey
